@@ -1,0 +1,39 @@
+@startuml DiagramaDeClasses
+
+skinparam classBackgroundColor White
+skinparam classBorderColor Black
+skinparam arrowColor Black
+skinparam linetype ortho
+hide fields
+hide circle
+
+interface Iterador {
+    + temProximo() : boolean
+    + proximo() : Item
+}
+
+class Item {
+    + Item(nome, categoria, preco)
+    + getNome() : String
+    + getCategoria() : String
+    + getPreco() : double
+}
+
+class Cardapio {
+    + adicionarItem(item : Item) : void
+    + tamanho() : int
+    + criarIterador() : Iterador
+}
+
+class CardapioIterador {
+    + CardapioIterador(itens : List)
+    + temProximo() : boolean
+    + proximo() : Item
+}
+
+Iterador <|.. CardapioIterador
+Cardapio --> "1" Iterador : criarIterador
+Cardapio --> "*" Item : itens
+CardapioIterador --> "*" Item : percorre
+
+@enduml
